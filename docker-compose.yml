@@ -1,0 +1,21 @@
+services:
+  gpt-image-playground:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_IMAGE_STORAGE_MODE: ${NEXT_PUBLIC_IMAGE_STORAGE_MODE:-fs}
+        NEXT_PUBLIC_VERCEL_ENV: ${NEXT_PUBLIC_VERCEL_ENV:-}
+    image: gpt-image-playground:local
+    container_name: gpt-image-playground
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NEXT_PUBLIC_IMAGE_STORAGE_MODE: ${NEXT_PUBLIC_IMAGE_STORAGE_MODE:-fs}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - ./generated-images:/app/generated-images
